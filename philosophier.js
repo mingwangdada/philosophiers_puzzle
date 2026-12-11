@@ -36,7 +36,7 @@ class Keyboard {
 			return false
 		}
 	}
-	returnKeyboradChar(str) {
+	returnKeyboardChar(str) {
 		if (str === "[Capital Lock]") str = '"C"';
 		if (str === "[Shift]") str = '"↑"';
 		if (str === "[Alternate]") str = '"alt"';
@@ -376,23 +376,23 @@ class Keyboard {
 				continue
 			}
 			if (character === "[") {
-				if (line.slice(i, i + 14) === "[Capital Lock]") {
+				if (line.slice(i, i + 14).join("") === "[Capital Lock]") {
 					output = output + '"C"*'
 					skip = 13
 					continue
-				} else if (line.slice(i, i + 7) === "[Shift]") {
+				} else if (line.slice(i, i + 7).join("") === "[Shift]") {
 					output = output + '"↑"*'
 					skip = 6
 					continue
-				} else if (line.slice(i, i + 9) === "[Control]") {
+				} else if (line.slice(i, i + 9).join("") === "[Control]") {
 					output = output + '"ctrl"*'
 					skip = 8
 					continue
-				} else if (line.slice(i, i + 11) === "[Alternate]") {
+				} else if (line.slice(i, i + 11).join("") === "[Alternate]") {
 					output = output + '"alt"*'
 					skip = 10
 					continue
-				} else if (line.slice(i, i + 10) === "[Function]") {
+				} else if (line.slice(i, i + 10).join("") === "[Function]") {
 					output = output + '"fn"*'
 					skip = 9
 					continue
@@ -410,7 +410,7 @@ class Keyboard {
 				output = output + '"tab"*'
 				continue
 			}
-			let keyboardChar = this.returnKeyboradChar(character)
+			let keyboardChar = this.returnKeyboardChar(character)
 			if (keyboardChar[3] === -1) {
 				output = output + `"${character}"*`
 			} else {
@@ -446,7 +446,7 @@ class CompoundKeyboard extends Keyboard {
 		for (let charSet of charSetArray) {
 			if (!this.characterSet.some(s => s.pattern === charSet[1])) {
 				for (let i = 0; i < charSet[1].length; i++) {
-					if (!this.isValidInput(this.returnKeyboradChar(charSet[1][i])[0])) {
+					if (!this.isValidInput(this.returnKeyboardChar(charSet[1][i])[0])) {
 						console.warn(`An invalid input detected. Character(s) '${charSet[0]}' may never be used!`)
 					}
 				}
@@ -756,7 +756,7 @@ class CompoundKeyboard extends Keyboard {
 							output.push("")
 							continue
 						}
-						if (this.isValidInput(this.returnKeyboradChar(character)[0])) {
+						if (this.isValidInput(this.returnKeyboardChar(character)[0])) {
 							if (!isCompound) {
 								isCompound = true
 								lastCompoundIndex = i
@@ -812,11 +812,11 @@ class CompoundKeyboard extends Keyboard {
 				if (matched) continue;
 
 				let input = inputs[i];
-				let keyboardChar = this.returnKeyboradChar(input);
+				let keyboardChar = this.returnKeyboardChar(input);
 				if (keyboardChar[3] === 0) {
 					if (i > 0) {
 						let prevInput = inputs[i - 1];
-						let prevKeyboardChar = this.returnKeyboradChar(prevInput);
+						let prevKeyboardChar = this.returnKeyboardChar(prevInput);
 						if (prevKeyboardChar[3] === 0) {
 							output = output.slice(0, -1);
 						}
@@ -994,7 +994,7 @@ function decoder(sequence) {
 	if (keyboard.decode(head + "*") === "�") {
 		subsequence = subsequence.slice(head.length + 1)
 		let mixedInput = (head.match(/^"[^"]*"/)??[""])[0]
-		let headChar = keyboard.returnKeyboradChar(head.slice(mixedInput.length))
+		let headChar = keyboard.returnKeyboardChar(head.slice(mixedInput.length))
 		if (headChar[3] > -1 && headChar[3] < 3) {
 			subsequence = mixedInput + keyboard.encode(headChar[0].character) + subsequence
 		} else {
